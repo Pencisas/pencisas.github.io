@@ -13,7 +13,7 @@ export const PROFILE = {
 };
 
 /* ------------------------------------------------------------------ TECH */
-export const FEATURED_GAME = {
+export const FEATURED_GAMES = [{
   name: 'Anime Ink Battle!',
   studio: 'MonPao Studio',
   url: 'https://www.roblox.com/games/116442407292822/Anime-Ink-Battle',
@@ -23,14 +23,23 @@ export const FEATURED_GAME = {
   blurb:
     'Tiny ink-doodle anime heroes march into battle, evolve into second forms and take down giant bosses. Built in Roblox Studio under my own studio, MonPao.',
   points: ['Lane-battle gameplay scripted in Luau', 'Hero evolutions, bosses and rewards', '30-second trailer produced in code with Remotion'],
-};
+}, {
+  name: 'Spirit Choppers',
+  studio: 'MonPao Studio',
+  url: 'https://www.roblox.com/games/127003471705770/Spirit-Choppers-New',
+  icon: G + '10104026758-icon.webp',
+  video: V + 'spirit-choppers.mp4',
+  poster: V + 'spirit-choppers.webp',
+  blurb:
+    'Chop magical trees, collect spirit companions and grow your own tree through forest, snow, blossom, lava and coconut worlds, then team up against the Blackhole Tree world boss.',
+  points: ['Chopping, growth and upgrade loops in Luau', 'Nine skill branches, from fortune to relics', 'Spirit companions and world boss, modeled in Blender'],
+}];
 
 export const GAMES = [
   { name: '+1 Speed Broom Escape', icon: '9917582048', visits: 180699, favs: 10213, url: 'https://www.roblox.com/games/70689304784448/1-Speed-Broom-Escape', tag: 'Obby · speed sim' },
   { name: 'Clean and Guess!', icon: '10681297248', visits: 49996, favs: 196, url: 'https://www.roblox.com/games/94629675097885/Guess-Before-Cleaned', tag: 'Party · mystery' },
   { name: 'Avoid Trains For Eggs!', icon: '9545289521', visits: 26801, favs: 117, url: 'https://www.roblox.com/games/76194768511184/Avoid-Trains-For-Eggs', tag: 'Survival · collect' },
   { name: 'Swing Obby for Brainrot Eggs!', icon: '9843596981', visits: 15961, favs: 32, url: 'https://www.roblox.com/games/113317945633040/Swing-Obby-for-Brainrot-Eggs', tag: 'Obby · physics' },
-  { name: 'Spirit Choppers', icon: '10104026758', url: 'https://www.roblox.com/games/127003471705770/Spirit-Choppers-New', tag: 'Simulator · new' },
   { name: 'Anime Tap Cubers', icon: '9794470895', url: 'https://www.roblox.com/games/99072810820523/Anime-Tap-Cubers', tag: 'Clicker · anime' },
   { name: 'Set Sail For Brainrots', icon: '9742430039', url: 'https://www.roblox.com/games/125983368638723/Set-Sail-For-Brainrots', tag: 'Draw · build' },
   { name: 'Mow ur Snow', icon: null, url: 'https://www.roblox.com/share?code=9dc6512b4a2cd44ab4e85513f84a17e2&type=ExperienceDetails&stamp=1788817155432', tag: 'Simulator · winter' },

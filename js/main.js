@@ -1,4 +1,4 @@
-import { PROFILE, FEATURED_GAME, GAMES, SYSTEMS, TECH_STACK, CUBE_HERO, CUBE_CAST, SHELVES, VIDEO_FEATURED, VIDEO_TYPES, VIDEO_TOOLS } from './data.js';
+import { PROFILE, FEATURED_GAMES, GAMES, SYSTEMS, TECH_STACK, CUBE_HERO, CUBE_CAST, SHELVES, VIDEO_FEATURED, VIDEO_TYPES, VIDEO_TOOLS } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -25,7 +25,6 @@ const SNOW = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1
 
 function techWorld() {
   const total = GAMES.reduce((a, g) => a + (g.visits || 0), 0);
-  const f = FEATURED_GAME;
   return `
   <section class="wsec world-intro" aria-labelledby="t-h">
     <div class="wrap">
@@ -37,7 +36,8 @@ function techWorld() {
     </div>
   </section>
 
-  <section class="wsec feat" aria-labelledby="f-h">
+  ${FEATURED_GAMES.map((f, i) => `
+  <section class="wsec feat" aria-labelledby="f-h${i}">
     <div class="feat-stage">
       <div class="feat-frame vf-host inkframe">
         <span class="seal" aria-hidden="true">MONPAO<br>STUDIO</span>
@@ -50,13 +50,13 @@ function techWorld() {
     </div>
     <div class="feat-copy">
       <div>
-        <h3 class="d h3" id="f-h">Featured: ${esc(f.name)}</h3>
+        <h3 class="d h3" id="f-h${i}">Featured: ${esc(f.name)}</h3>
         <p class="lede">${esc(f.blurb)}</p>
         <a class="btn" href="${f.url}" target="_blank" rel="noopener">Play it on Roblox</a>
       </div>
       <ul class="stagger">${f.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
     </div>
-  </section>
+  </section>`).join('')}
 
   <section class="wsec games pinrow" aria-labelledby="g-h">
     <div class="wrap games-head" style="padding-inline:var(--pad)">
@@ -279,15 +279,15 @@ function initWorldMotion() {
     const mm = gsap.matchMedia();
     mm.add({ desk: '(min-width: 901px)', mob: '(max-width: 900px)' }, ({ conditions: { desk } }) => {
       /* --- tech: trailer tilts up into view, then the games roll sideways --- */
-      const frame = $('.feat-frame', worldEl);
-      if (frame) {
+      $$('.feat-stage', worldEl).forEach((stage, i) => {
+        const frame = $('.feat-frame', stage);
         if (desk) {
-          gsap.timeline({ scrollTrigger: { trigger: '.feat-stage', start: 'top top', end: '+=110%', scrub: 0.6, pin: true } })
-            .fromTo(frame, { scale: 0.62, rotateX: 22, y: 60, transformPerspective: 1400 }, { scale: 1, rotateX: 0, y: 0, ease: 'power2.out' })
-            .fromTo('.feat-badge', { opacity: 0, x: -20 }, { opacity: 1, x: 0 }, 0.5)
+          gsap.timeline({ scrollTrigger: { trigger: stage, start: 'top top', end: '+=110%', scrub: 0.6, pin: true } })
+            .fromTo(frame, { scale: 0.62, rotateX: i % 2 ? -22 : 22, y: 60, transformPerspective: 1400 }, { scale: 1, rotateX: 0, y: 0, ease: 'power2.out' })
+            .fromTo($('.feat-badge', stage), { opacity: 0, x: -20 }, { opacity: 1, x: 0 }, 0.5)
             .to(frame, { scale: 1.04, ease: 'none' });
         } else gsap.from(frame, { scale: 0.88, opacity: 0, duration: 1, scrollTrigger: { trigger: frame, start: 'top 85%' } });
-      }
+      });
       const sideScroll = (wrapSel, trackSel, itemSel) => {
         const wrap = $(wrapSel, worldEl), track = $(trackSel, worldEl);
         if (!wrap) return;
